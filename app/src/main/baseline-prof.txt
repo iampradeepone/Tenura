@@ -1,0 +1,41 @@
+# Baseline profile for Tenura.
+#
+# Android compiles the code listed here ahead of time when the app is installed, instead of interpreting it
+# the first few times it runs. That makes the first launch, the first scroll of a list and the first
+# tenant-page transition smooth on a cold start, especially on budget phones.
+#
+# Compose, Navigation, Room and the other AndroidX libraries ship their own profiles; these rules cover the
+# app's own code. HSP = hot, run at startup, run after startup. "**" matches any package / class / method.
+#
+# It only takes effect in release builds (debug builds are never pre-compiled). To regenerate a precise,
+# measured profile later, see "Baseline profile" in README.md.
+
+# App start: application, container, activity, theme, navigation
+HSPLcom/tenura/app/TenuraApp;->**(**)**
+HSPLcom/tenura/app/AppContainer;->**(**)**
+HSPLcom/tenura/app/MainActivity**;->**(**)**
+HSPLcom/tenura/app/ui/theme/**;->**(**)**
+HSPLcom/tenura/app/ui/NavigationKt**;->**(**)**
+HSPLcom/tenura/app/ui/Routes;->**(**)**
+HSPLcom/tenura/app/ui/AppViewModelProvider**;->**(**)**
+
+# Data: database, repository, preferences
+HSPLcom/tenura/app/data/**;->**(**)**
+
+# Business rules used to build every screen (portfolio, billing, status, money formatting)
+HSPLcom/tenura/app/domain/**;->**(**)**
+
+# Shared UI pieces drawn on every screen (cards, sheets, fit-text, transitions, skyline, status shapes)
+HSPLcom/tenura/app/ui/components/**;->**(**)**
+
+# The screens people open first and most: Home, Tenants, Units, a tenant's page, Record payment, Money
+HSPLcom/tenura/app/ui/dashboard/**;->**(**)**
+HSPLcom/tenura/app/ui/tenants/**;->**(**)**
+HSPLcom/tenura/app/ui/units/**;->**(**)**
+HSPLcom/tenura/app/ui/ledger/**;->**(**)**
+HSPLcom/tenura/app/ui/payment/**;->**(**)**
+HSPLcom/tenura/app/ui/finance/**;->**(**)**
+HSPLcom/tenura/app/ui/receipt/**;->**(**)**
+
+# Load these classes at startup
+Lcom/tenura/app/**;

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tenura</string>
+    <!-- Full name, used inside the app and on the About page. The launcher shows the short app_name. -->
+    <string name="app_full_name">Tenura – Rent, beautifully kept</string>
+    <string name="app_tagline">Rent, beautifully kept</string>
+</resources>

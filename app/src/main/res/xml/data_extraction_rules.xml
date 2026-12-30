@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: back up the rent database to the owner's Google account and include it in device transfers. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+        <exclude domain="sharedpref" path="auto_backup.xml" />
+        <exclude domain="sharedpref" path="notification_permission.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="." />
+        <include domain="file" path="documents/" />
+        <include domain="sharedpref" path="." />
+        <exclude domain="sharedpref" path="auto_backup.xml" />
+        <exclude domain="sharedpref" path="notification_permission.xml" />
+    </device-transfer>
+</data-extraction-rules>

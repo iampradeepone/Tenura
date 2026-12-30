@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window colour while the app starts when the phone is in dark mode (avoids a white flash). -->
+    <color name="teal">#FF134E5A</color>
+    <color name="brass">#FFE9AE62</color>
+    <color name="window_background">#FF0B1416</color>
+    <color name="ic_launcher_background">#FF0E4A57</color>
+</resources>

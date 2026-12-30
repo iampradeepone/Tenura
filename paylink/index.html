@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pay rent by UPI</title>
+<style>
+  :root { --teal:#0E4A57; --ink:#13201F; --muted:#5D6B6C; --brass:#9A5B12; --bg:#F4F8F8; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--bg);
+         font:16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); padding:20px; }
+  .card { width:100%; max-width:380px; background:#fff; border-radius:24px; padding:28px 24px;
+          box-shadow:0 1px 2px rgba(14,74,87,.06), 0 12px 32px rgba(14,74,87,.10); text-align:center; }
+  .label { font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .amount { font-size:40px; font-weight:700; margin:6px 0 2px; }
+  .payee { font-size:17px; font-weight:600; }
+  .note { color:var(--muted); font-size:14px; margin-top:4px; }
+  .pay { display:block; margin:22px 0 10px; padding:16px; border-radius:16px; background:var(--teal); color:#fff;
+         font-weight:700; font-size:17px; text-decoration:none; }
+  .id { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:14px;
+        background:var(--bg); font:14px ui-monospace, monospace; word-break:break-all; text-align:left; }
+  button { border:0; background:none; color:var(--teal); font-weight:700; font-size:14px; padding:8px; cursor:pointer; }
+  .hint { color:var(--muted); font-size:13px; margin-top:14px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main class="card" id="ok">
+  <div class="label">Pay by UPI</div>
+  <div class="amount" id="amount">Enter amount in your app</div>
+  <div class="payee" id="payee"></div>
+  <div class="note" id="note"></div>
+  <a class="pay" id="pay" href="#">Pay with a UPI app</a>
+  <div class="id"><span id="vpa"></span><button type="button" id="copy">Copy</button></div>
+  <p class="hint">Opens GPay, PhonePe, Paytm or any UPI app. Check the name and amount there before you pay.</p>
+</main>
+<main class="card hidden" id="bad">
+  <div class="payee">This payment link is incomplete</div>
+  <p class="hint">Ask the sender for a new reminder, or pay to the UPI ID in their message.</p>
+</main>
+<script>
+// Turns ?pa=…&pn=…&am=…&tn=… into a upi://pay link. Nothing is sent anywhere: the page only reads its own address.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var pa = (q.get('pa') || '').trim(), pn = (q.get('pn') || '').trim(), am = (q.get('am') || '').trim(), tn = (q.get('tn') || '').trim();
+  if (!/^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9]{1,63}$/.test(pa) || (am && !/^\d{1,9}(\.\d{1,2})?$/.test(am))) {
+    document.getElementById('ok').classList.add('hidden');
+    document.getElementById('bad').classList.remove('hidden');
+    return;
+  }
+  var parts = ['pa=' + pa];   // already checked: letters, digits, . _ - and one @
+  if (pn) parts.push('pn=' + encodeURIComponent(pn.slice(0, 50)));
+  if (am) parts.push('am=' + am);
+  parts.push('cu=INR');
+  if (tn) parts.push('tn=' + encodeURIComponent(tn.slice(0, 50)));
+  var upi = 'upi://pay?' + parts.join('&');
+  var rupees = am ? '₹' + Number(am).toLocaleString('en-IN', { minimumFractionDigits: am.indexOf('.') >= 0 && !/\.00$/.test(am) ? 2 : 0 }) : '';
+  if (rupees) document.getElementById('amount').textContent = rupees;
+  document.getElementById('payee').textContent = pn ? 'to ' + pn : '';
+  document.getElementById('note').textContent = tn;
+  document.getElementById('vpa').textContent = pa;
+  var pay = document.getElementById('pay');
+  pay.href = upi;
+  pay.textContent = rupees ? 'Pay ' + rupees + ' with a UPI app' : 'Pay with a UPI app';
+  document.getElementById('copy').onclick = function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(pa).then(function () { document.getElementById('copy').textContent = 'Copied'; });
+  };
+  // Try opening the UPI app straight away; if the browser waits for a tap, the button does it.
+  if (/Android/i.test(navigator.userAgent)) setTimeout(function () { location.href = upi; }, 300);
+})();
+</script>
+</body>
+</html>
