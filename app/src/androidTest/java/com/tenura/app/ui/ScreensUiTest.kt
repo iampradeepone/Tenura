@@ -58,6 +58,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.time.YearMonth
 import com.tenura.app.ui.about.AboutContent
+import com.tenura.app.ui.components.SheetHostLayer
 import com.tenura.app.ui.tenants.TenantsHero
 import com.tenura.app.ui.tenants.TenantsUiState
 import com.tenura.app.domain.BulkReminders
@@ -758,6 +759,15 @@ class ScreensUiTest {
 
     // ---------------------------------------------------------------- about
 
+    @Test fun aboutOpensThePrivacyPolicy() {
+        compose.setContent { TenuraTheme(sceneMotion = false) { SheetHostLayer { AboutContent("3.0.0", onBack = {}) } } }
+        compose.onNodeWithTag("about_privacy").performScrollTo().performClick()
+        compose.onNodeWithText("When data leaves your phone").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Changes and contact").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Close").performClick()
+        compose.onNodeWithText("Changes and contact").assertDoesNotExist()
+    }
+
     @Test fun aboutPageShowsVersionAndCredits() {
         var back = false
         compose.setContent {
@@ -768,7 +778,6 @@ class ScreensUiTest {
         compose.onNodeWithTag("about_logo").performClick()          // seal glint (no-op without motion)
         compose.onNodeWithTag("about_numbers").assertDoesNotExist()   // removed in 3.10.8
         compose.onNodeWithText("Your homes in numbers").assertDoesNotExist()
-        compose.onNodeWithTag("about_privacy").assertDoesNotExist()
         compose.onNodeWithText("Your data stays yours").assertDoesNotExist()
         val credits = compose.onNodeWithTag("about_credits").performScrollTo()
         val footer = compose.onNodeWithTag("about_footer")

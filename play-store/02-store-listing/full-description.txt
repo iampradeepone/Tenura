@@ -1,0 +1,31 @@
+Tenura is a calm, private rent book for owners who let out flats and houses in India. See who has paid, who hasn't, and what to do next.
+
+RENT, HANDLED
+• Monthly bills appear by themselves, with late fees, meter bills and yearly rent increases if you want them
+• Record full, part or advance payments by UPI, cash, bank or cheque
+• Send a ready-written WhatsApp reminder with the amount, month and house number
+• Show a UPI QR code for the rent due. Tenants pay you directly in their own UPI app
+• Make numbered rent receipts as PDFs, with the amount in words
+
+EVERY HOME AND TENANT IN ONE PLACE
+• Buildings with floors and units, and independent houses
+• Rental agreements and leases, deposits and agreement end dates
+• Agreements, ID proofs and photos for each tenant, with a list of what's missing
+• Month-by-month statements you can share as a PDF
+• Move-out settlement for the deposit or lease amount
+
+KNOW WHERE YOUR MONEY STANDS
+• Collected, due and overdue rent at a glance
+• Income and expenses for each property
+• Reports as PDF or Excel (CSV)
+• A planning aid for tax on income from house property
+
+PRIVATE BY DESIGN
+• No Tenura account, no ads and no tracking
+• Your records stay on your phone
+• Optional backup to your own Google Drive, or to a file you keep
+• Optional app lock and screenshot blocking
+
+Try it with sample data first, then erase it and add your own homes.
+
+Tenura keeps records only. It does not collect, hold or transfer money, and it does not give loans. The tax figures are estimates, not tax advice. WhatsApp and your UPI app are separate apps and need to be installed to use those features.

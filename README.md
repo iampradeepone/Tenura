@@ -6,13 +6,13 @@
 
 A calm, private rent book for owners who let out flats and houses in India.
 
-![Version](https://img.shields.io/badge/version-4.4.1-0E4A57?style=flat-square)
+![Version](https://img.shields.io/badge/version-4.5.0-0E4A57?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-1F7A50?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-9A5B12?style=flat-square&logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-0E5363?style=flat-square)
 ![Offline first](https://img.shields.io/badge/data-on%20your%20phone-E9AE62?style=flat-square)
 
-**[What's new](#whats-new-in-441) · [Features](#features) · [Build](#build-and-run) · [Google Drive setup](#set-up-google-drive-one-time) · [Changelog](CHANGELOG.md) · [Test cases](TEST_CASES.md)**
+**[What's new](#whats-new-in-450) · [Features](#features) · [Build](#build-and-run) · [Google Drive setup](#set-up-google-drive-one-time) · [Changelog](CHANGELOG.md) · [Test cases](TEST_CASES.md)**
 
 </div>
 
@@ -63,16 +63,20 @@ phone restores everything in one tap, like WhatsApp.
 
 | Area | Jump to |
 |---|---|
-| **Using the app** | [What's new](#whats-new-in-441) · [Features](#features) · [New, empty and active owners](#how-the-app-behaves-for-new-empty-and-active-owners) · [Backup and restore](#backup-and-restore) |
+| **Using the app** | [What's new](#whats-new-in-450) · [Features](#features) · [New, empty and active owners](#how-the-app-behaves-for-new-empty-and-active-owners) · [Backup and restore](#backup-and-restore) |
 | **Building it** | [Build and run](#build-and-run) · [Signed release](#build-a-signed-release) · [Google Drive setup](#set-up-google-drive-one-time) · [Tests](#tests) |
 | **Under the hood** | [Project structure](#project-structure) · [Business rules](#business-rules) · [Data and privacy](#data-and-privacy) · [Customising](#customising) · [Roadmap](#roadmap) |
 | **History** | [CHANGELOG.md](CHANGELOG.md): every release, newest first |
 
 ---
 
-## What's new in 4.4.1
+## What's new in 4.5.0
 
 > [!NOTE]
+> **4.5.0 · Version code 57**
+>
+> First Google Play release: targets Android 16, privacy policy in About, and fixes from the UI/UX test. [Release notes](CHANGELOG.md#450)
+>
 > **4.4.1 · Version code 56**
 >
 > App lock prompts on reopen, screenshot protection requires authentication to change, and the street-scene updates keep status icons readable. [Release notes](CHANGELOG.md#441)
@@ -225,7 +229,7 @@ a file). **Restore from a file** brings one back; every ZIP entry is checked so 
 ./gradlew signingReport                 # SHA-1 fingerprints for the Google Cloud setup
 ```
 
-<sub>Pinned: AGP 8.7.3 · Kotlin 2.0.21 · Compose BOM 2024.12.01 · Room 2.6.1 · Navigation 2.8.5 · play-services-auth 21.2.0 · compileSdk/targetSdk 35. Studio's upgrade suggestions are optional.</sub>
+<sub>Pinned: AGP 8.9.1 · Kotlin 2.0.21 · Compose BOM 2024.12.01 · Room 2.6.1 · Navigation 2.8.5 · play-services-auth 21.2.0 · compileSdk/targetSdk 36. Studio's upgrade suggestions are optional.</sub>
 
 ### Build a signed release
 
@@ -374,7 +378,7 @@ app/src/main/java/com/tenura/app/
 - The clipboard is read only when you tap **Paste from SMS**. Contacts are opened only through Android's picker,
   so the app needs no contacts permission.
 - Permissions: notifications (reminders and backup status), biometric (optional app lock) and internet (Google
-  Drive backup only). Document photos use the phone's camera app, so no camera permission is needed.
+  Drive backup and property map). Document photos use the phone's camera app, so no camera permission is needed.
 
 ---
 

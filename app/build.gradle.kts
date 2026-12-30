@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.tenura.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         // The hosted "tap to pay" page for WhatsApp reminders (see paylink/README.md). Blank = no link in messages.
@@ -15,9 +15,9 @@ android {
         buildConfigField("String", "PAY_LINK_BASE", "\"" + payLinkBase.replace("\"", "") + "\"")
         applicationId = "com.tenura.app"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 56
-        versionName = "4.4.1"
+        targetSdk = 36
+        versionCode = 57
+        versionName = "4.5.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

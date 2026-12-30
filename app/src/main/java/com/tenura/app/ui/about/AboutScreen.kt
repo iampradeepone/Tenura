@@ -63,7 +63,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.semantics.heading
 import com.tenura.app.domain.BrandMark
+import com.tenura.app.domain.PrivacyPolicy
+import com.tenura.app.ui.components.AppSheet
+import com.tenura.app.ui.components.LinkButton
 import com.tenura.app.ui.components.AppCard
 import com.tenura.app.ui.components.LitWindow
 import com.tenura.app.ui.components.brandPath
@@ -93,6 +99,8 @@ fun AboutScreen(onBack: () -> Unit) {
 
 @Composable
 fun AboutContent(version: String, onBack: () -> Unit) {
+    var showPolicy by rememberSaveable { mutableStateOf(false) }
+    if (showPolicy) PrivacyPolicySheet { showPolicy = false }
     BoxWithConstraints(Modifier.fillMaxSize().background(Brand.Background)) {
         val viewportHeight = maxHeight
         ScrimScrollColumn(Modifier.fillMaxSize().testTag("about_page")) {
@@ -101,6 +109,8 @@ fun AboutContent(version: String, onBack: () -> Unit) {
                 Spacer(Modifier.height(20.dp))
                 Spacer(Modifier.weight(0.55f))
                 Box(Modifier.padding(horizontal = 16.dp)) { CreditsCard() }
+                Spacer(Modifier.height(12.dp))
+                LinkButton("Privacy policy", { showPolicy = true }, Modifier.align(Alignment.CenterHorizontally).testTag("about_privacy"))
                 Spacer(Modifier.weight(0.45f))
                 Spacer(Modifier.height(20.dp))
                 Column(
@@ -438,6 +448,21 @@ private fun DrawScope.drawSparkle(at: Offset, arm: Float, colour: Color) {
 // =====================================================================================
 //  Cards
 // =====================================================================================
+
+@Composable
+private fun PrivacyPolicySheet(onDismiss: () -> Unit) {
+    AppSheet(onDismiss, "Privacy policy", subtitle = "Last updated ${PrivacyPolicy.UPDATED}", primaryLabel = "Close", onPrimary = onDismiss, secondaryLabel = null, testTag = "privacy_sheet") {
+        PrivacyPolicy.sections.forEach { section ->
+            Text(
+                section.title, style = MaterialTheme.typography.titleMedium, color = Brand.Ink,
+                modifier = Modifier.padding(top = 14.dp, bottom = 2.dp).semantics { heading() },
+            )
+            section.points.forEach {
+                Text(it, style = MaterialTheme.typography.bodyMedium, color = Brand.Muted, modifier = Modifier.padding(top = 6.dp))
+            }
+        }
+    }
+}
 
 @Composable
 private fun CreditsCard() {

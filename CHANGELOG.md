@@ -4,12 +4,13 @@
 
 Every Tenura release, newest first. The [README](README.md) covers what the app does and how to build it.
 
-**Jump to** · [4.4.1](#441) · [4.4.0](#440) · [Earlier releases](#earlier-releases)
+**Jump to** · [4.5.0](#450) · [4.4.1](#441) · [4.4.0](#440) · [Earlier releases](#earlier-releases)
 
 ## At a glance
 
 | Version | Highlights |
 |---|---|
+| **[4.5.0](#450)** | First Google Play release: Android 16, privacy policy in About, and fixes from the UI/UX test. |
 | **[4.4.1](#441)** | App lock on reopen, authenticated screenshot protection, and street header fixes. |
 | **[4.4.0](#440)** | 9 AM / 2 AM on-time alarms, battery notice, tap-to-pay links in reminders, fingerprint to change security settings, "Tenura" on the lock screen. |
 | **4.3.1** | Fixed a crash when editing the UPI ID. |
@@ -76,7 +77,9 @@ Every Tenura release, newest first. The [README](README.md) covers what the app 
 
 ---
 
-## Unreleased
+## 4.5.0
+
+The first Google Play release (version code 57). It targets Android 16, and About has a **Privacy policy**.
 
 Fixes from the 30 December 2026 UI/UX test.
 

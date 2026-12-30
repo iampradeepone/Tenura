@@ -1,0 +1,8 @@
+<en-IN>
+Welcome to Tenura, a private rent book for home owners.
+• Monthly bills, part payments and late fees
+• WhatsApp rent reminders and numbered PDF receipts
+• Tenant statements, papers and agreements
+• Income, expenses and reports for each property
+• Backup to your own Google Drive or to a file
+</en-IN>
